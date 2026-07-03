@@ -20,7 +20,7 @@ export const Dashboard = () => {
         <div>
           <p><strong>User ID:</strong> {user?.id}</p>
           <p><strong>Username:</strong> {user?.username}</p>
-          <p><strong>Role:</strong> {user?.role?.name || 'USER'}</p>
+          <p><strong>Role:</strong> {user?.role?.name ?? (user?.role as unknown as string) ?? '—'}</p>
           <p><strong>Created At:</strong> {user?.createdAt}</p>
         </div>
 

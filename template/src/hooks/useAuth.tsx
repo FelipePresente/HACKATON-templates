@@ -68,7 +68,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const isAuthenticated = !!user;
-  const isAdmin = user?.role?.name?.toUpperCase() === 'ADMIN';
+  const roleName = user?.role?.name ?? (user?.role as unknown as string) ?? '';
+  const isAdmin = roleName.toUpperCase() === 'ADMIN';
 
   return (
     <AuthContext.Provider
